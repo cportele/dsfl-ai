@@ -11,3 +11,7 @@ api:
   legalUrl: https://www.interactive-instruments.de/en/about/impressum/
   privacyName: Privacyverklaring
   privacyUrl: https://www.interactive-instruments.de/en/about/datenschutzerklarung/
+- buildingBlock: MCP
+  # the geometry only on request: most questions don't need it, and in BAG it is about half of the
+  # characters of the results
+  geometryByDefault: false

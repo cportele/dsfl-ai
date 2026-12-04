@@ -127,7 +127,7 @@
     },
     "weglaten": {
       "title": "weglaten",
-      "description": "Eigenschappen van de panden die niet worden geleverd. Standaard de geometrie, de registratiegegevens (geconstateerd, documentdatum, documentnummer, voorkomenidentificatie, tijdstipRegistratie, eindRegistratie, tijdstipRegistratieLV, tijdstipEindRegistratieLV) en de niet-BAG-gegevens (gemeentecode, wijkcode, buurtcode, gemeentenaam, wijknaam, buurtnaam, grondoppervlakte, aantalVerblijfsobjecten); een lege lijst (weglaten=) levert alle eigenschappen. Een eigen lijst vervangt de standaardlijst: neem ook de standaardwaarden op die weggelaten moeten blijven. Standaard wel geleverd: objecttype. Ook elke andere eigenschap behalve identificatie is weg te laten (oorspronkelijkBouwjaar, status, beginGeldigheid, eindGeldigheid, voorgaandeVersie, volgendeVersie). Met een lijst zonder 'geometrie' krijgt men ook de pandcontouren, bijvoorbeeld weglaten=voorkomenidentificatie. De lijst geldt alleen voor de panden; de verblijfsobjecten hebben altijd een punt als geometrie en een eigen lijst (weglatenVerblijfsobjecten). Om panden en verblijfsobjecten per buurt te groeperen: in beide lijsten de standaardlijst zonder buurtcode.",
+      "description": "Eigenschappen van de panden die niet worden geleverd, standaard de geometrie, de registratiegegevens en de niet-BAG-gegevens (zie de standaardwaarde); een lege lijst levert alle eigenschappen. Een eigen lijst vervangt de standaardlijst. Met een lijst zonder 'geometrie' krijgt men ook de pandcontouren, bijvoorbeeld weglaten=voorkomenidentificatie. De lijst geldt alleen voor de panden; de verblijfsobjecten hebben altijd een punt als geometrie en een eigen lijst (weglatenVerblijfsobjecten). Om panden en verblijfsobjecten per buurt te groeperen: in beide lijsten de standaardlijst zonder buurtcode.",
       "type": "array",
       "items": {
         "type": "string",
@@ -180,11 +180,12 @@
     },
     "weglatenVerblijfsobjecten": {
       "title": "weglaten verblijfsobjecten",
-      "description": "Eigenschappen van de verblijfsobjecten die niet worden geleverd. Standaard de registratiegegevens (geconstateerd, documentdatum, documentnummer, voorkomenidentificatie, tijdstipRegistratie, eindRegistratie, tijdstipRegistratieLV, tijdstipEindRegistratieLV) en de niet-BAG-gegevens (gemeentecode, wijkcode, buurtcode, gemeentenaam, wijknaam, buurtnaam, statusPand); een lege lijst (weglaten=) levert alle eigenschappen. Een eigen lijst vervangt de standaardlijst: neem ook de standaardwaarden op die weggelaten moeten blijven. Standaard wel geleverd: bouwjaarPand, objecttype. Ook elke andere eigenschap behalve identificatie is weg te laten (gebruiksdoel, oppervlakte, heeftAlsHoofdadres, heeftAlsNevenadres, maaktDeelUitVan, status, beginGeldigheid, eindGeldigheid, voorgaandeVersie, volgendeVersie), bijvoorbeeld bij veel verblijfsobjecten waarvan alleen adres, oppervlakte en gebruiksdoelen nodig zijn: heeftAlsNevenadres, maaktDeelUitVan, beginGeldigheid, status. De lijst geldt alleen voor de verblijfsobjecten; de panden hebben een eigen lijst (weglaten).",
+      "description": "Eigenschappen van de verblijfsobjecten die niet worden geleverd, standaard de registratiegegevens en de niet-BAG-gegevens (zie de standaardwaarde); een lege lijst levert alle eigenschappen. Een eigen lijst vervangt de standaardlijst. Bij veel verblijfsobjecten waarvan alleen adres, oppervlakte en gebruiksdoelen nodig zijn bijvoorbeeld ook: heeftAlsNevenadres, maaktDeelUitVan, beginGeldigheid, status. De lijst geldt alleen voor de verblijfsobjecten; de panden hebben een eigen lijst (weglaten).",
       "type": "array",
       "items": {
         "type": "string",
         "enum": [
+          "geometrie",
           "geconstateerd",
           "documentdatum",
           "documentnummer",

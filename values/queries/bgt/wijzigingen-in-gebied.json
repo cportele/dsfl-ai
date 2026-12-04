@@ -24,7 +24,7 @@
     },
     "weglaten": {
       "title": "weglaten",
-      "description": "Eigenschappen van de objecten die niet worden geleverd. Standaard de geometrie, de gebiedscodes en -namen (gemeentecode, wijkcode, buurtcode, gemeentenaam, wijknaam, buurtnaam), de gegevens voor de kaart (nummeraanduidingreeks.*, hoek, kruinlijn), oppervlakte en lengte; een lege lijst (weglaten=) levert alle eigenschappen. Een eigen lijst vervangt de standaardlijst: neem ook de standaardwaarden op die weggelaten moeten blijven. Standaard wel geleverd: objecttype, de classificatie, objectBeginTijd, objectEindTijd, tijdstipRegistratie, eindRegistratie, de links naar de voorgaande en volgende versie, bronhouder; ook die en elke andere eigenschap behalve identificatie zijn weg te laten.",
+      "description": "Eigenschappen van de objecten die niet worden geleverd, standaard de geometrie, de gebiedscodes en -namen, de gegevens voor de kaart, oppervlakte en lengte (zie de standaardwaarde); een lege lijst levert alle eigenschappen. Een eigen lijst vervangt de standaardlijst.",
       "type": "array",
       "items": {
         "type": "string",

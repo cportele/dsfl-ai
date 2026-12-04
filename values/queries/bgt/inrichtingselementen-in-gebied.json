@@ -225,7 +225,7 @@
     },
     "weglaten": {
       "title": "weglaten",
-      "description": "Eigenschappen van de objecten die niet worden geleverd. Standaard de registratiegegevens (objectBeginTijd, objectEindTijd, tijdstipRegistratie, eindRegistratie, lvPublicatiedatum, inOnderzoek, bgtStatus, plusStatus), de gebiedscodes en -namen (gemeentecode, wijkcode, buurtcode, gemeentenaam, wijknaam, buurtnaam), oppervlakte en lengte; een lege lijst (weglaten=) levert alle eigenschappen. Een eigen lijst vervangt de standaardlijst: neem ook de standaardwaarden op die weggelaten moeten blijven. Standaard wel geleverd: objecttype, plusType, geometrie (meestal een punt), bronhouder; ook die en elke andere eigenschap behalve identificatie zijn weg te laten.",
+      "description": "Eigenschappen van de objecten die niet worden geleverd, standaard de registratiegegevens, de gebiedscodes en -namen, oppervlakte en lengte (zie de standaardwaarde); een lege lijst levert alle eigenschappen. Een eigen lijst vervangt de standaardlijst.",
       "type": "array",
       "items": {
         "type": "string",

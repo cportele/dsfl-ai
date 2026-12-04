@@ -63,7 +63,7 @@
     },
     "weglaten": {
       "title": "weglaten",
-      "description": "Eigenschappen van de objecten die niet worden geleverd. Standaard de registratiegegevens (geconstateerd, documentdatum, documentnummer, voorkomenidentificatie, tijdstipRegistratie, eindRegistratie, tijdstipRegistratieLV, tijdstipEindRegistratieLV) en de niet-BAG-gegevens (gemeentecode, wijkcode, buurtcode, gemeentenaam, wijknaam, buurtnaam, bouwjaarPand, statusPand, objecttype); een lege lijst (weglaten=) levert alle eigenschappen. Een eigen lijst vervangt de standaardlijst: neem ook de standaardwaarden op die weggelaten moeten blijven. Ook elke andere eigenschap behalve identificatie is weg te laten (gebruiksdoel, oppervlakte, heeftAlsHoofdadres, heeftAlsNevenadres, maaktDeelUitVan, status, beginGeldigheid, eindGeldigheid, voorgaandeVersie, volgendeVersie), bijvoorbeeld bij veel verblijfsobjecten waarvan alleen adres, oppervlakte en gebruiksdoelen nodig zijn: heeftAlsNevenadres, maaktDeelUitVan, beginGeldigheid, status. 'geometrie' laat de punten weg; dan is de afstand niet meer te berekenen.",
+      "description": "Eigenschappen van de objecten die niet worden geleverd, standaard de registratiegegevens en de niet-BAG-gegevens (zie de standaardwaarde); een lege lijst levert alle eigenschappen. Een eigen lijst vervangt de standaardlijst. Bij veel verblijfsobjecten waarvan alleen adres, oppervlakte en gebruiksdoelen nodig zijn bijvoorbeeld ook: heeftAlsNevenadres, maaktDeelUitVan, beginGeldigheid, status. 'geometrie' laat de punten weg; dan is de afstand niet meer te berekenen.",
       "type": "array",
       "items": {
         "type": "string",

@@ -18,7 +18,7 @@
     },
     "weglaten": {
       "title": "weglaten",
-      "description": "Eigenschappen van de objecten die niet worden geleverd. Standaard de geometrie, de registratiegegevens (objectBeginTijd, objectEindTijd, tijdstipRegistratie, eindRegistratie, lvPublicatiedatum, inOnderzoek, bgtStatus, plusStatus) en de gegevens voor de kaart (nummeraanduidingreeks.*, hoek, kruinlijn); een lege lijst (weglaten=) levert alle eigenschappen. Een eigen lijst vervangt de standaardlijst: neem ook de standaardwaarden op die weggelaten moeten blijven. Standaard wel geleverd: objecttype, de classificatie, oppervlakte en lengte, bronhouder, relatieveHoogteligging, de gebiedscodes en -namen; ook die en elke andere eigenschap behalve identificatie zijn weg te laten. Met de geometrie (weglaten zonder 'geometrie') is de afstand tot elk object te berekenen.",
+      "description": "Eigenschappen van de objecten die niet worden geleverd, standaard de geometrie, de registratiegegevens en de gegevens voor de kaart (zie de standaardwaarde); een lege lijst levert alle eigenschappen. Een eigen lijst vervangt de standaardlijst. Met de geometrie (weglaten zonder 'geometrie') is de afstand tot elk object te berekenen.",
       "type": "array",
       "items": {
         "type": "string",

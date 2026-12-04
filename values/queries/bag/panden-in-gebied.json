@@ -75,7 +75,7 @@
     },
     "weglaten": {
       "title": "weglaten",
-      "description": "Eigenschappen van de objecten die niet worden geleverd. Standaard de registratiegegevens (geconstateerd, documentdatum, documentnummer, voorkomenidentificatie, tijdstipRegistratie, eindRegistratie, tijdstipRegistratieLV, tijdstipEindRegistratieLV) en de niet-BAG-gegevens (gemeentecode, wijkcode, buurtcode, gemeentenaam, wijknaam, buurtnaam, grondoppervlakte, aantalVerblijfsobjecten, objecttype); een lege lijst (weglaten=) levert alle eigenschappen. Een eigen lijst vervangt de standaardlijst: neem ook de standaardwaarden op die weggelaten moeten blijven. Ook elke andere eigenschap behalve identificatie is weg te laten (oorspronkelijkBouwjaar, status, beginGeldigheid, eindGeldigheid, voorgaandeVersie, volgendeVersie). 'geometrie' laat de pandcontouren weg en geeft een veel kleiner antwoord.",
+      "description": "Eigenschappen van de objecten die niet worden geleverd, standaard de registratiegegevens en de niet-BAG-gegevens (zie de standaardwaarde); een lege lijst levert alle eigenschappen. Een eigen lijst vervangt de standaardlijst. 'geometrie' laat de pandcontouren weg en geeft een veel kleiner antwoord.",
       "type": "array",
       "items": {
         "type": "string",

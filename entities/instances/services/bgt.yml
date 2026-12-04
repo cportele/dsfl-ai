@@ -68,7 +68,7 @@ metadata:
   - panden
   - inrichtingselementen
   attribution: 'Bron: Basisregistratie Grootschalige Topografie (BGT), PDOK'
-  version: '261204080831'
+  version: '261204084903'
 accessControl:
   groups:
     public:

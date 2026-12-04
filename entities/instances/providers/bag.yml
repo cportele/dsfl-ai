@@ -1263,7 +1263,8 @@ types:
         description: 'Het oorspronkelijk bouwjaar van het pand waarvan het verblijfsobject deel uitmaakt (maaktDeelUitVan),
           uit de versie van het pand die geldig was op de laatste dag van deze versie (bij de actuele versie: vandaag); bij
           meerdere panden het oudste bouwjaar. Zie oorspronkelijkBouwjaar van pand voor de betekenis van 9999 en van ronde
-          jaartallen. Geen BAG-gegeven; standaard niet in de uitvoer.'
+          jaartallen. Filter hierop alleen samen met een gebiedscode (gemeentecode, wijkcode of buurtcode), anders is de zoekopdracht
+          traag. Geen BAG-gegeven; standaard niet in de uitvoer.'
       statusPand:
         sourcePath: '[EXPRESSION]{sql=(SELECT x_b.s FROM bag.verblijfsobject_pand x_vp CROSS JOIN LATERAL (SELECT x_p.status
           AS s FROM (SELECT coalesce($T$.eindgeldigheid - 1, current_date) AS d) x_d JOIN bag.pand x_p ON x_p.identificatie

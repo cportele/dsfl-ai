@@ -27,7 +27,7 @@ inputs:
       type: array
   aggregates:
     title: 'Aggregaten'
-    description: 'De aggregaten, elk "count" (het aantal postcodegebieden) of {"function": "count" | "sum" | "min" | "max" | "avg" | "median", "property": "..."}; count met een eigenschap telt de postcodegebieden met een waarde. avg neemt optioneel "weight", de eigenschap waarmee elke waarde gewogen wordt, bijvoorbeeld aantal_part_huishoudens voor gemiddelde_huishoudensgrootte; voor percentages zie de beschrijving van het proces. Standaard is count. Een aggregaat zonder waarden in een groep ontbreekt in die groep.'
+    description: 'De aggregaten, elk "count" (het aantal postcodegebieden) of {"function": "count" | "sum" | "min" | "max" | "avg" | "median", "property": "..."}; count met een eigenschap telt de postcodegebieden met een waarde. avg neemt optioneel "weight", de eigenschap waarmee elke waarde gewogen wordt, bijvoorbeeld aantal_part_huishoudens voor gemiddelde_huishoudensgrootte; voor percentages zie de beschrijving van het proces. Standaard is count. Een aggregaat zonder waarden in een groep ontbreekt in die groep. Een aggregaat kan een eigen "filter" (CQL2-tekst) hebben, dat bovenop de selectie van source geldt (niet bij source.query); het heeft dan een naam "as" nodig. Zo levert één aanroep meerdere kengetallen per groep. Een groep die een filter niet vindt, heeft daar count 0.'
     minOccurs: 0
     schema:
       type: array

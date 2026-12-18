@@ -19,4 +19,4 @@ logging:
 
 jobs:
   # DSO workflows wait on external APIs, not on CPU; one job stays free for the processes they execute
-  maxConcurrent: 8
+  maxConcurrent: 6

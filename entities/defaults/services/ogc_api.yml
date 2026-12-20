@@ -18,3 +18,10 @@ api:
   # one tool to query and one to describe all collections instead of a tool per collection: the
   # collection tools were about half of the tool definitions in BAG
   collectionTools: GENERIC
+- buildingBlock: DISCOVERY
+  enabled: true
+  # AI agents may use the content as input, but not train on it; search engines should not index
+  robotsTxtContentSignal: search=no, ai-input=yes, ai-train=no
+- buildingBlock: MARKDOWN
+  # a compact representation for agents that request text/markdown or f=md
+  enabled: true

@@ -22,6 +22,17 @@ api:
   enabled: true
   # AI agents may use the content as input, but not train on it; search engines should not index
   robotsTxtContentSignal: search=no, ai-input=yes, ai-train=no
+  # the skills for the MCP servers of this deployment, listed in /.well-known/ai-catalog.json after
+  # the server cards; the combined skill in Dutch and in English (see skills/README.md)
+  aiCatalogEntries:
+  - identifier: urn:air:bag.ldproxy.net:dsfl-ai:skill
+    displayName: DSFL AI (Nederlands)
+    type: application/agent-skills+md
+    url: https://raw.githubusercontent.com/cportele/dsfl-ai/master/skills/SKILL.md
+  - identifier: urn:air:bag.ldproxy.net:dsfl-ai-en:skill
+    displayName: DSFL AI (English)
+    type: application/agent-skills+md
+    url: https://raw.githubusercontent.com/cportele/dsfl-ai/master/skills/SKILL-EN.md
 - buildingBlock: MARKDOWN
   # a compact representation for agents that request text/markdown or f=md
   enabled: true

@@ -7,6 +7,8 @@ api:
     metre: 3
     degree: 8
 - buildingBlock: HTML
+  # the APIs may be indexed by search engines; robots.txt then links to a sitemap
+  noIndexEnabled: false
   legalName: Juridische informatie
   legalUrl: https://www.interactive-instruments.de/en/about/impressum/
   privacyName: Privacyverklaring
@@ -20,8 +22,8 @@ api:
   collectionTools: GENERIC
 - buildingBlock: DISCOVERY
   enabled: true
-  # AI agents may use the content as input, but not train on it; search engines should not index
-  robotsTxtContentSignal: search=no, ai-input=yes, ai-train=no
+  # search engines may index and AI agents may use the content as input, but not train on it
+  robotsTxtContentSignal: search=yes, ai-input=yes, ai-train=no
   # the skills for the MCP servers of this deployment, listed in /.well-known/ai-catalog.json after
   # the server cards; the combined skill in Dutch and in English (see skills/README.md)
   aiCatalogEntries:

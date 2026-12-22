@@ -3,10 +3,11 @@
 # https://developer.omgevingswet.overheid.nl/dso/dso/digitaal-stelsel/
 # Not covered by the CC BY 4.0 licence of this repository.
 # Changes: YAML aliases expanded for the value store
+# Arazzo 1.1.0 instead of 1.0.1, for the selector objects
 # examples changed to Stadhuisplein 1, Amersfoort
 # ow-tekst-ophalen: optional input peildatum (geldigOp and inWerkingOp), for the wIds of regels-op-peildatum
 # workflows offered as processes: a description for agents (when to call it, what it returns) instead of the notes for client developers
-arazzo: 1.0.1
+arazzo: 1.1.0
 info:
   title: DSO • Omgevingswet-document → regels en tekst op deze locatie
   version: 0.1.0

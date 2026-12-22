@@ -31,7 +31,7 @@ metadata:
   - Arazzo
   attribution: 'Bron: Digitaal Stelsel Omgevingswet (DSO) en Kadaster, Basisregistratie Adressen en Gebouwen (BAG)'
   # the version of this configuration (UTC timestamp of the last change, yymmddHHMMSS)
-  version: '261127160037'
+  version: '261222103950'
 accessControl:
   groups:
     public: [read, 'processes:write']

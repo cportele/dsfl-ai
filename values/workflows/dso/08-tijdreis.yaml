@@ -3,11 +3,12 @@
 # https://developer.omgevingswet.overheid.nl/dso/dso/digitaal-stelsel/
 # Not covered by the CC BY 4.0 licence of this repository.
 # Changes: YAML aliases expanded for the value store
+# Arazzo 1.1.0 instead of 1.0.1, for the selector objects
 # examples changed to Stadhuisplein 1, Amersfoort
 # documenten-op-peildatum and regels-op-peildatum return selected values for agents, with the ids for
 # regeling-detail (06) and ow-tekst-ophalen (02), instead of the complete responses
 # workflows offered as processes: a description for agents (when to call it, what it returns) instead of the notes for client developers
-arazzo: 1.0.1
+arazzo: 1.1.0
 info:
   title: DSO • Wat gold hier op datum X? — drie tijdsassen
   version: 0.1.0

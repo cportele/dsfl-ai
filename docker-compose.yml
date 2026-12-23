@@ -4,6 +4,11 @@ services:
     # image postgis/postgis:18-3.6 can be used as well
     image: ${BAG_DB_IMAGE:-imresamu/postgis:18-3.6}
     container_name: db_bag
+    # only what the entrypoint needs to prepare the data directory and to switch to the user postgres
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    security_opt:
+      - no-new-privileges:true
     restart: unless-stopped
     ports:
       # only on this host: the database is not meant to be reachable from other machines
@@ -14,6 +19,8 @@ services:
       POSTGRES_USER: ${BAG_DB_USER:-bag}
       POSTGRES_PASSWORD: ${BAG_DB_PASSWORD:-bag}
       POSTGRES_DB: bag
+      # password of the read-only role ldproxy, see docker/db/ldproxy-role.sql
+      LDPROXY_DB_PASSWORD: ${BAG_DB_LDPROXY_PASSWORD:-ldproxy}
       RESTORE_JOBS: 4
     # the BAG tables have about 40 GB including the indexes
     command: >
@@ -30,6 +37,7 @@ services:
       # until the database is ready. db/dump is the extract for the gemeente Amersfoort; BAG_DUMP
       # can point to another dump of the same schemas (pg_dump directory format)
       - ./docker/db/restore.sh:/docker-entrypoint-initdb.d/20_restore.sh:ro
+      - ./docker/db/ldproxy-role.sql:/ldproxy-role.sql:ro
       - ${BAG_DUMP:-./db/dump}:/dump:ro
       # a bind mount, not a volume: with Docker Desktop a volume lives in the disk image of the VM
       - ./db/data:/var/lib/postgresql
@@ -45,20 +53,34 @@ services:
     # LDPROXY_IMAGE can point to another image, e.g. a fixed tag iide/ldproxy:aird-<yymmddHHMMSS>
     image: ${LDPROXY_IMAGE:-iide/ldproxy:aird-261221081030}
     container_name: ldproxy_bag
+    # without root and with a read-only file system, only the temporary directories are writable;
+    # native libraries are extracted to both, which therefore need "exec"
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:exec,mode=1777,size=64m
+      - /data/tmp:exec,mode=1777,size=512m
     ports:
       - "7080:7080"
       # the admin port only on this host
       - "127.0.0.1:7081:7081"
     volumes:
-      - ".:/data"
+      # only what ldproxy needs, not .env and the database files
+      - ./cfg.yml:/data/cfg.yml:ro
+      - ./entities:/data/entities:ro
+      - ./values:/data/values:ro
     depends_on:
       db:
         condition: service_healthy
     environment:
       EXTERNAL_URL: http://localhost:7080
       DB_HOST: db
-      DB_USER: ${BAG_DB_USER:-bag}
-      DB_PASSWORD: ${BAG_DB_PASSWORD:-bag}
+      # not the owner of the database, but a role that can only read the tables
+      DB_USER: ldproxy
+      DB_PASSWORD: ${BAG_DB_LDPROXY_PASSWORD:-ldproxy}
       # API keys of the DSO, only needed for the API /dso
       DSO_APIKEY: ${DSO_APIKEY:-}
       DSO_IHRAPIKEY: ${DSO_IHRAPIKEY:-}

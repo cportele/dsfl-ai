@@ -45,17 +45,30 @@ once the database is ready. The APIs are then available at http://localhost:7080
 http://localhost:7080/bag.
 
 Instead of the exports, the variables can be set in a file `.env` next to `docker-compose.yml`,
-which Docker Compose reads automatically; keep it out of version control. The database account and
-password are `bag`/`bag` by default, which is meant for local use only; other values are set with
-`BAG_DB_USER` and `BAG_DB_PASSWORD`. PostgreSQL applies them only on the first start, when
-`db/data` is empty.
+which Docker Compose reads automatically; keep it out of version control.
+
+The database has two accounts. The owner is a superuser and only used for administration; it is
+`bag`/`bag` by default, other values are set with `BAG_DB_USER` and `BAG_DB_PASSWORD`. ldproxy uses
+the role `ldproxy`, which can only read the tables; its password is `ldproxy` by default and set with
+`BAG_DB_LDPROXY_PASSWORD`. The defaults are meant for local use only. PostgreSQL applies the
+values only on the first start, when `db/data` is empty.
 
 ```sh
 # .env
 BAG_DB_USER=<account>
 BAG_DB_PASSWORD=<password>
+BAG_DB_LDPROXY_PASSWORD=<password>
 DSO_APIKEY=<key>
 DSO_IHRAPIKEY=<key>
+```
+
+For a database that was created without the role `ldproxy`, or to change the password of the role,
+run the script `docker/db/ldproxy-role.sql` once before ldproxy is started:
+
+```sh
+docker compose up -d --wait db
+docker compose exec db sh -c 'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f /ldproxy-role.sql'
+docker compose up -d
 ```
 
 ## Using the MCP servers
